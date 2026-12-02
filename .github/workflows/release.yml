@@ -41,11 +41,24 @@ jobs:
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        uses: jetli/wasm-pack-action@v0.4.0
 
       - uses: Swatinem/rust-cache@v2
 
       - name: Build release binary
         run: cargo build --release
+
+      - name: Build WASM Chrome extension
+        shell: pwsh
+        run: |
+          wasm-pack build crates/mojimoji-wasm --target web --out-dir ../../extension/pkg --no-typescript
+          $extZip = "dist/mojimoji-${{ steps.resolve.outputs.version }}-chrome-extension.zip"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path extension/* -DestinationPath $extZip -Force
 
       - name: Build Inno Setup installer
         shell: pwsh
@@ -65,9 +78,11 @@ jobs:
           Compress-Archive -Path dist/portable/* -DestinationPath $zipPath -Force
 
           $setupPath = "dist/mojimoji-$ver-setup.exe"
+          $extZip = "dist/mojimoji-$ver-chrome-extension.zip"
           $hashes = @(
             (Get-FileHash $setupPath -Algorithm SHA256),
-            (Get-FileHash $zipPath -Algorithm SHA256)
+            (Get-FileHash $zipPath -Algorithm SHA256),
+            (Get-FileHash $extZip -Algorithm SHA256)
           ) | ForEach-Object { "$($_.Hash.ToLower())  $([System.IO.Path]::GetFileName($_.Path))" }
           $hashes | Out-File -FilePath dist/SHA256SUMS.txt -Encoding utf8
 
@@ -78,6 +93,7 @@ jobs:
           path: |
             dist/mojimoji-${{ steps.resolve.outputs.version }}-setup.exe
             dist/mojimoji-${{ steps.resolve.outputs.version }}-windows-x86_64.zip
+            dist/mojimoji-${{ steps.resolve.outputs.version }}-chrome-extension.zip
             dist/SHA256SUMS.txt
 
   release:
@@ -97,4 +113,5 @@ jobs:
           files: |
             dist/mojimoji-${{ needs.build-check.outputs.version }}-setup.exe
             dist/mojimoji-${{ needs.build-check.outputs.version }}-windows-x86_64.zip
+            dist/mojimoji-${{ needs.build-check.outputs.version }}-chrome-extension.zip
             dist/SHA256SUMS.txt
