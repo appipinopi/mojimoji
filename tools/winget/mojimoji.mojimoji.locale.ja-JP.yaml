@@ -1,0 +1,18 @@
+PackageIdentifier: yourname.mojimoji
+PackageVersion: 0.1.0
+PackageLocale: ja-JP
+Publisher: mojimoji contributors
+PublisherUrl: https://github.com/example/mojimoji
+PackageName: mojimoji
+PackageUrl: https://github.com/example/mojimoji
+License: MIT OR Apache-2.0
+LicenseUrl: https://github.com/example/mojimoji/blob/main/LICENSE-MIT
+ShortDescription: ドラッグするだけで、文字数がわかる。選択テキストの文字数をカーソル付近に表示する軽量常駐ツール
+Tags:
+  - character-count
+  - productivity
+  - rust
+  - utility
+  - windows
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

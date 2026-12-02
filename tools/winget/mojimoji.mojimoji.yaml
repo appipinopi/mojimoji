@@ -1,0 +1,5 @@
+PackageIdentifier: yourname.mojimoji
+PackageVersion: 0.1.0
+DefaultLocale: ja-JP
+ManifestType: version
+ManifestVersion: 1.6.0

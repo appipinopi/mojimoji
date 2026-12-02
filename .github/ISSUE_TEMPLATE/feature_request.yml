@@ -1,0 +1,24 @@
+name: Feature Request
+description: 新しいカウント方式や機能のアイデアを提案します
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 提案の概要
+      description: どのような機能が欲しいか、なぜそれがあると嬉しいかを教えてください。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 期待する動作・仕様案
+      placeholder: "例: 設定の profiles に `zenn` を指定すると..."
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 設計方針の確認
+      options:
+        - label: ネットワーク通信や選択テキストの外部送信を伴わないローカル完結の機能である
+          required: true

@@ -1,0 +1,65 @@
+#pragma code_page(65001)
+#include <windows.h>
+
+LANGUAGE 0x11, 0x01
+
+1 ICON "icon.ico"
+
+1 VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041104b0"
+        BEGIN
+            VALUE "CompanyName", "mojimoji contributors"
+            VALUE "FileDescription", "ドラッグするだけで、文字数がわかる。選択テキストの文字数表示ツール"
+            VALUE "FileVersion", "0.1.0"
+            VALUE "InternalName", "mojimoji.exe"
+            VALUE "OriginalFilename", "mojimoji.exe"
+            VALUE "ProductName", "mojimoji"
+            VALUE "ProductVersion", "0.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0411, 1200
+    END
+END
+
+100 DIALOGEX 0, 0, 236, 178
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "mojimoji 設定"
+FONT 9, "Yu Gothic UI", 400, 0, 0x80
+BEGIN
+    AUTOCHECKBOX    "有効にする", 101, 10, 10, 120, 12, WS_TABSTOP
+
+    LTEXT           "表示時間 (ミリ秒):", -1, 10, 28, 76, 10
+    EDITTEXT        102, 92, 26, 62, 14, ES_AUTOHSCROLL | ES_NUMBER | WS_TABSTOP
+    CONTROL         "", 103, "msctls_updown32", UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_ARROWKEYS | UDS_NOTHOUSANDS | WS_CHILD | WS_VISIBLE, 142, 26, 12, 14
+
+    GROUPBOX        "表示する項目", -1, 10, 46, 216, 46
+    AUTOCHECKBOX    "文字数 (default)", 110, 18, 58, 66, 12, WS_TABSTOP
+    AUTOCHECKBOX    "X換算 (x_post)", 111, 88, 58, 66, 12, WS_TABSTOP
+    AUTOCHECKBOX    "原稿用紙 (genko)", 112, 158, 58, 64, 12, WS_TABSTOP
+    AUTOCHECKBOX    "バイト数 (bytes)", 113, 18, 74, 66, 12, WS_TABSTOP
+    AUTOCHECKBOX    "空白除外 (no_space)", 114, 88, 74, 72, 12, WS_TABSTOP
+    AUTOCHECKBOX    "読了時間 (reading)", 115, 162, 74, 62, 12, WS_TABSTOP
+
+    LTEXT           "表示位置の調整 X / Y (px):", -1, 10, 102, 94, 10
+    EDITTEXT        120, 110, 100, 40, 14, ES_AUTOHSCROLL | WS_TABSTOP
+    EDITTEXT        121, 156, 100, 40, 14, ES_AUTOHSCROLL | WS_TABSTOP
+
+    LTEXT           "最小移動距離 (px):", -1, 10, 122, 94, 10
+    EDITTEXT        122, 110, 120, 40, 14, ES_AUTOHSCROLL | ES_NUMBER | WS_TABSTOP
+
+    PUSHBUTTON      "既定値に戻す", 130, 10, 152, 62, 16, WS_TABSTOP
+    DEFPUSHBUTTON   "OK", 1, 120, 152, 50, 16, WS_TABSTOP
+    PUSHBUTTON      "キャンセル", 2, 176, 152, 50, 16, WS_TABSTOP
+END
