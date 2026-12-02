@@ -2,7 +2,7 @@
 
 use wasm_bindgen::prelude::*;
 
-#[path = "../../src/counter.rs"]
+#[path = "../../../src/counter.rs"]
 #[allow(dead_code)]
 mod counter;
 
