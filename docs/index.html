@@ -56,6 +56,22 @@
       color: #081018; border: none;
     }
     .btn:hover { text-decoration: none; opacity: 0.92; }
+    .contributors-grid {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px;
+    }
+    .contributor-card {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px 6px 6px; font-size: 0.9rem; color: var(--text);
+    }
+    .contributor-card:hover { text-decoration: none; border-color: var(--accent); }
+    .contributor-card img {
+      width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
+    }
+    .contributor-count {
+      font-size: 0.8rem; color: var(--accent-2); font-weight: 600;
+      background: rgba(45, 212, 191, 0.12); padding: 2px 8px; border-radius: 999px;
+    }
     .demo-box {
       margin: 48px auto 0; max-width: 720px; text-align: left;
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
@@ -151,6 +167,14 @@
 cd mojimoji
 cargo install --path .</code></pre>
       </section>
+
+      <section id="contributors">
+        <h2>Contributors</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">このプロジェクトに貢献してくださった方々（コミット回数）</p>
+        <div id="contributors-list" class="contributors-grid">
+          <span style="color: var(--muted); font-size: 0.9rem;">読み込み中...</span>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -192,6 +216,29 @@ cargo install --path .</code></pre>
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") tooltip.style.display = "none";
       });
+
+      const contribContainer = document.getElementById("contributors-list");
+      fetch("https://api.github.com/repos/appipinopi/mojimoji/contributors?per_page=30")
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (users) {
+          if (!Array.isArray(users) || users.length === 0) {
+            contribContainer.innerHTML = '<a href="https://github.com/appipinopi/mojimoji/graphs/contributors" target="_blank" rel="noopener">GitHub で貢献者を見る</a>';
+            return;
+          }
+          contribContainer.innerHTML = users.map(function (u) {
+            return '<a class="contributor-card" href="' + u.html_url + '" target="_blank" rel="noopener">'
+              + '<img src="' + u.avatar_url + '&s=64" alt="' + u.login + '" loading="lazy" />'
+              + '<span>' + u.login + '</span>'
+              + '<span class="contributor-count">' + u.contributions + ' 回</span>'
+              + '</a>';
+          }).join("");
+        })
+        .catch(function () {
+          contribContainer.innerHTML = '<a href="https://github.com/appipinopi/mojimoji/graphs/contributors" target="_blank" rel="noopener">GitHub で貢献者を見る</a>';
+        });
     })();
   </script>
 </body>
