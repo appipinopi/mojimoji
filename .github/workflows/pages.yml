@@ -4,6 +4,7 @@ on:
   push:
     branches: ["main"]
     paths:
+      - "src/bin/gen_web.rs"
       - "docs/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -26,6 +27,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Generate website from Rust
+        run: cargo run --bin gen_web
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
