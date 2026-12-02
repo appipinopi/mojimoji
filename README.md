@@ -6,8 +6,9 @@
 
 ## スクリーンショット
 
-<!-- TODO: 実際の動作スクリーンショットまたは GIF を配置してください -->
-![mojimoji screenshot](docs/screenshot-placeholder.png)
+![ドラッグ選択による文字数フキダシ表示](docs/images/tooltip-demo.png)
+
+![設定ダイアログ](docs/images/settings-dialog.png)
 
 ## 特徴
 
