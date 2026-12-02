@@ -1,0 +1,12 @@
+[package]
+name = "mojimoji-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+unicode-segmentation = "1.12"
+wasm-bindgen = "0.2"

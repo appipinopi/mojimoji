@@ -1,0 +1,39 @@
+name: Build Chrome Extension (WASM)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "crates/mojimoji-wasm/**"
+      - "src/counter.rs"
+      - "extension/**"
+      - ".github/workflows/extension.yml"
+  workflow_dispatch:
+
+jobs:
+  build-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain with wasm32
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install wasm-pack
+        uses: jetli/wasm-pack-action@v0.4.0
+
+      - name: Build WASM package
+        run: wasm-pack build crates/mojimoji-wasm --target web --out-dir ../../extension/pkg --no-typescript
+
+      - name: Package Chrome extension zip
+        run: |
+          cd extension
+          zip -r ../mojimoji-chrome-extension.zip .
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mojimoji-chrome-extension
+          path: mojimoji-chrome-extension.zip
